@@ -1,0 +1,1 @@
+{"appId":"studio.stuart.kitchen","productName":"STUART","electronVersion":"42.11.18","directories":{"app":"app","output":"release"},"win":{"target":"nsis","icon":"app/chef.png","artifactName":"STUART-Setup.exe"},"nsis":{"oneClick":false,"perMachine":false,"allowElevation":false,"createDesktopShortcut":true,"runAfterFinish":false},"npmRebuild":false}

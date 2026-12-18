@@ -1,0 +1,16 @@
+node_modules/
+release/
+dist/
+.env*
+*.log
+*.orb
+*backup*.json
+qa-*/
+testprofile*/
+testing/
+*.exe
+/*.jpg
+/*.png
+app/bundle.js
+.DS_Store
+Thumbs.db

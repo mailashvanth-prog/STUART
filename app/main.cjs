@@ -1,0 +1,20 @@
+const {app,BrowserWindow,ipcMain,session,Notification}=require('electron'),path=require('path')
+let win
+if(!app.requestSingleInstanceLock())app.quit()
+app.setAppUserModelId('studio.stuart.kitchen')
+app.on('second-instance',()=>{win?.restore();win?.focus()})
+app.whenReady().then(()=>{
+ const s=session.defaultSession
+ s.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},(d,cb)=>cb({cancel:true}))
+ s.setPermissionRequestHandler((w,p,cb)=>cb(false));s.setPermissionCheckHandler(()=>false)
+ const icon=path.join(__dirname,'chef.png')
+ win=new BrowserWindow({width:1470,height:970,minWidth:970,minHeight:680,backgroundColor:'#fffaf0',icon,show:false,webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}})
+ win.webContents.setWindowOpenHandler(()=>({action:'deny'}))
+ win.webContents.on('will-navigate',e=>e.preventDefault())
+ win.removeMenu();win.once('ready-to-show',()=>win.show())
+ ipcMain.on('full',()=>win.setFullScreen(!win.isFullScreen()))
+ ipcMain.on('ring',(_,text)=>{win.flashFrame(true);if(Notification.isSupported())new Notification({title:'STUART • Timer finished',body:String(text).slice(0,100),icon}).show()})
+ win.on('focus',()=>win.flashFrame(false))
+ win.loadFile(path.join(__dirname,'index.html'))
+})
+app.on('window-all-closed',()=>app.quit())
